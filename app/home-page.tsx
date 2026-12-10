@@ -1,29 +1,18 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import CopyEmail from "../copy-email";
-import { getDictionary } from "../dictionaries";
-import { fill, hasLocale, localePath } from "../i18n";
-import Icon from "../icons";
-import LanguageSwitch from "../language-switch";
-import MobileMenu from "../mobile-menu";
-import { mediaRoutes } from "../portfolio-media";
-import { getAllProjects } from "../project-data";
-import ProjectGallery from "../project-gallery";
-import { pageMetadata } from "../seo";
-import { mailto, site } from "../site";
+import CopyEmail from "./copy-email";
+import { getDictionary } from "./dictionaries";
+import { fill, localePath, type Locale } from "./i18n";
+import Icon from "./icons";
+import LanguageSwitch from "./language-switch";
+import MobileMenu from "./mobile-menu";
+import Plush from "./plush";
+import { mediaRoutes } from "./portfolio-media";
+import { getAllProjects } from "./project-data";
+import ProjectGallery from "./project-gallery";
+import { mailto, site } from "./site";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
-
-  return pageMetadata(lang, "");
-}
-
-export default async function Home({ params }: PageProps<"/[lang]">) {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
+export default function HomePage({ lang }: { lang: Locale }) {
   const t = getDictionary(lang);
 
   const heroSkills = [
@@ -68,13 +57,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   ] as const;
 
   const experiences = [
-    { period: "2024", organization: "HMSI UNAND", role: t.experience.hmsi, mark: "H" },
-    { period: "2024", organization: "BEM KM FTI UNAND", role: t.experience.bem, mark: "B" },
+    { period: "2024", organization: "HMSI UNAND", role: t.experience.hmsi, logo: mediaRoutes.organizations.hmsi },
+    { period: "2024", organization: "BEM KM FTI UNAND", role: t.experience.bem, logo: mediaRoutes.organizations.bem },
     {
       period: "2025",
       organization: "SRE (Society of Renewable Energy) Sijunjung",
       role: t.experience.sre,
-      mark: "S",
+      logo: mediaRoutes.organizations.sre,
     },
   ] as const;
 
@@ -163,11 +152,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               src={mediaRoutes.cutout}
               alt={t.hero.photo}
               width={1200}
-              height={1291}
+              height={1200}
               sizes="560px"
               loading="eager"
               fetchPriority="high"
             />
+            <Plush name="persian" text={t.plush} />
           </div>
         </section>
 
@@ -198,6 +188,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               ))}
             </div>
           </div>
+          <Plush name="bear" text={t.plush} />
         </section>
 
         <section className="projects section" id="projects">
@@ -228,6 +219,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 {t.skills.eyebrow} <span aria-hidden="true">✦</span>
               </p>
               <h2>{t.skills.title}</h2>
+              <Plush name="bunny" text={t.plush} />
             </div>
             <div className="skill-showcase">
               {skillGroups.map((group) => (
@@ -266,8 +258,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <div className="timeline">
               {experiences.map((experience) => (
                 <article key={experience.organization} data-reveal="up">
-                  <span className="timeline-mark" aria-hidden="true">
-                    {experience.mark}
+                  <span className="timeline-mark">
+                    <Image src={experience.logo} alt="" fill sizes="136px" />
                   </span>
                   <div>
                     <b>{experience.period}</b>
@@ -301,7 +293,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 rel="noreferrer"
               >
                 <Icon name="linkedin" />
-                <span>linkedin.com/in/vannesa-tania</span>
+                <span>linkedin.com/in/vannesatania</span>
               </a>
               <a
                 href={site.github}
@@ -313,6 +305,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </a>
             </address>
             <div className="contact-card" data-reveal="right">
+              <Plush name="calico" text={t.plush} />
               <p className="contact-card-label">{t.contact.cardLabel}</p>
               <h3>{t.contact.cardTitle}</h3>
               <div className="contact-actions">

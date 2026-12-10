@@ -108,6 +108,12 @@ const id = {
     bem: "Bendahara Dinas Media Informasi & Kreatif",
     sre: "Staf Divisi Media Development",
   },
+  plush: {
+    bear: { label: "Sapa beruang", sounds: ["Rawr~"] },
+    bunny: { label: "Sapa kelinci", sounds: [] as string[] },
+    calico: { label: "Elus kucing belang tiga", sounds: ["Nyaa~"] },
+    persian: { label: "Elus kucing Persia", sounds: ["Miaw~", "Purrr..."] },
+  },
   contact: {
     eyebrow: "MARI TERHUBUNG",
     title: "Punya proyek? Ayo ngobrol!",
@@ -229,6 +235,12 @@ const en: Dictionary = {
     hmsi: "Staff, Media, Information & Creative Department",
     bem: "Treasurer, Media, Information & Creative Department",
     sre: "Staff, Media Development Division",
+  },
+  plush: {
+    bear: { label: "Say hi to the bear", sounds: ["Rawr~"] },
+    bunny: { label: "Say hi to the bunny", sounds: [] as string[] },
+    calico: { label: "Pet the calico cat", sounds: ["Nyaa~"] },
+    persian: { label: "Pet the Persian cat", sounds: ["Meow~", "Purrr..."] },
   },
   contact: {
     eyebrow: "LET'S CONNECT",

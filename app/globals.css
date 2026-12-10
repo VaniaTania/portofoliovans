@@ -464,8 +464,9 @@ h2 {
 
 .hero-stage {
   position: relative;
+  --stage-height: clamp(370px, 55svh, 600px);
   width: min(1320px, 96vw);
-  height: clamp(370px, 55svh, 600px);
+  height: var(--stage-height);
   margin-inline: auto;
   animation: hero-enter 700ms 80ms var(--ease-out) both;
 }
@@ -1412,27 +1413,17 @@ body.modal-open {
 }
 
 .timeline-mark {
-  width: 76px;
+  position: relative;
+  width: 136px;
   height: 76px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  background: #e8dff2;
-  color: var(--purple-dark);
-  font-family: var(--font-sans), sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
+  border-radius: 20px;
+  background: #fff;
   transition: box-shadow var(--motion-medium) var(--ease-out);
 }
 
-.timeline article:nth-child(2) .timeline-mark {
-  background: #dcecea;
-  color: #3f7a75;
-}
-
-.timeline article:nth-child(3) .timeline-mark {
-  background: #f7e2e8;
-  color: var(--pink-dark);
+.timeline-mark img {
+  padding: 11px 13px;
+  object-fit: contain;
 }
 
 .timeline article > div {
@@ -1765,11 +1756,27 @@ body.modal-open {
   }
 
   .timeline::before {
-    top: 2rem;
-    bottom: 5rem;
-    left: 37px;
+    display: none;
+  }
+
+  .timeline article:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 64px;
+    bottom: calc(-1 * var(--space-4));
+    left: 51px;
     width: 2px;
-    height: auto;
+    background: #ecd3da;
+  }
+
+  .timeline-mark {
+    width: 104px;
+    height: 64px;
+    border-radius: 16px;
+  }
+
+  .timeline-mark img {
+    padding: 9px 10px;
   }
 }
 
@@ -1888,6 +1895,334 @@ body.modal-open {
   }
 }
 
+/* Boneka hiasan. Bisa diklik, reaksinya berbeda tiap hewan. */
+.plush {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.plush:focus-visible {
+  border-radius: var(--radius-md);
+  outline: 2px solid var(--purple-dark);
+  outline-offset: 4px;
+}
+
+.plush-body {
+  display: block;
+  transform-origin: 50% 100%;
+}
+
+.plush svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Beruang bersembunyi lalu mengintip lagi. */
+.plush-bear .plush-body {
+  overflow: hidden;
+}
+
+.plush-bear.is-reacting svg {
+  animation: plush-peekaboo 1100ms var(--ease-soft) both;
+}
+
+.plush-bunny.is-reacting .plush-body {
+  animation: plush-hop 800ms var(--ease-soft) both;
+}
+
+.plush-calico.is-reacting .plush-body {
+  animation: plush-stretch 800ms var(--ease-soft) both;
+}
+
+.plush-persian.is-reacting .plush-body {
+  animation: plush-squish 900ms var(--ease-soft) both;
+}
+
+.plush.is-reacting .plush-eyes {
+  animation: plush-smile 1100ms ease both;
+}
+
+.plush-bubble {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: plush-bubble 1900ms var(--ease-out) both;
+}
+
+/* Kartu kontak dekat tepi atas, jadi balonnya di samping. */
+.contact-card .plush-bubble {
+  right: calc(100% + 8px);
+  bottom: 45%;
+  left: auto;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .hero-stage .plush-bubble,
+  .skills .plush-bubble {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
+}
+
+.plush-reaction i {
+  position: absolute;
+  z-index: 2;
+  top: 10%;
+  left: 12%;
+  color: var(--pink);
+  font-size: 1.1rem;
+  font-style: normal;
+  line-height: 1;
+  pointer-events: none;
+  animation: plush-heart 1300ms var(--ease-out) both;
+}
+
+.plush-reaction i:nth-of-type(2) {
+  left: 78%;
+  animation-delay: 140ms;
+}
+
+.plush-reaction i:nth-of-type(3) {
+  left: 46%;
+  font-size: 0.85rem;
+  animation-delay: 280ms;
+}
+
+@keyframes plush-peekaboo {
+  25%,
+  50% {
+    transform: translateY(100%);
+  }
+
+  75% {
+    transform: translateY(-4%);
+  }
+}
+
+@keyframes plush-hop {
+  20%,
+  60% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+
+  40% {
+    transform: translateY(-22px) scale(0.97, 1.04);
+  }
+
+  78% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes plush-stretch {
+  25% {
+    transform: scale(1.05, 0.86);
+  }
+
+  55% {
+    transform: scale(0.97, 1.1) rotate(-3deg);
+  }
+
+  78% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes plush-squish {
+  20% {
+    transform: scale(1.08, 0.9);
+  }
+
+  40% {
+    transform: scale(0.97, 1.05) rotate(-4deg);
+  }
+
+  60% {
+    transform: rotate(4deg);
+  }
+
+  80% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes plush-smile {
+  20%,
+  75% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes plush-bubble {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.8;
+  }
+
+  14%,
+  82% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes plush-heart {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-42px) scale(1.15);
+  }
+}
+
+.plush-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: plush-blink 5s infinite;
+}
+
+@keyframes plush-blink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  97.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* Kucing Persia duduk di samping foto hero. Lebar foto sama dengan tinggi panggung. */
+.hero-stage .plush {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: calc(50% + var(--stage-height) / 2 - 0.25rem);
+  width: 122px;
+}
+
+@media (max-width: 1240px) {
+  .hero-stage .plush {
+    width: 98px;
+  }
+
+  .hero-tags li:nth-child(4) {
+    bottom: 124px;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-stage .plush {
+    right: max(2%, 50% - 250px);
+    left: auto;
+    width: clamp(76px, 20vw, 108px);
+  }
+}
+
+/* Beruang mengintip dari garis bawah Tentang. */
+.about {
+  position: relative;
+}
+
+.about .plush {
+  position: absolute;
+  bottom: 0;
+  left: max(3rem, (100% - 1200px) / 2);
+  width: 108px;
+}
+
+/* Kelinci duduk di bawah judul Keahlian. */
+.skills .plush {
+  width: 132px;
+  margin-top: var(--space-6);
+}
+
+/* Kucing anggora belang tiga mengintip dari atas kartu kontak. */
+.contact-card {
+  position: relative;
+}
+
+.contact-card .plush {
+  position: absolute;
+  right: 2rem;
+  bottom: 100%;
+  width: 124px;
+}
+
+.contact-inner .contact-card {
+  margin-top: var(--space-5);
+}
+
+.projects-contact {
+  margin-top: 7.5rem;
+}
+
+.not-found .plush {
+  width: 120px;
+  margin: 0 auto var(--space-3);
+}
+
+@media (max-width: 900px) {
+  .about .plush {
+    right: 1.5rem;
+    left: auto;
+    width: 84px;
+  }
+
+  .skills .section-heading {
+    position: relative;
+  }
+
+  .skills .plush {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 76px;
+    margin: 0;
+  }
+
+  .contact-inner .contact-card {
+    margin-top: var(--space-6);
+  }
+
+  .contact-card .plush {
+    right: 1.5rem;
+    width: 100px;
+  }
+
+  .projects-contact {
+    margin-top: 6.5rem;
+  }
+}
+
 /* Efek hover: satu efek halus per elemen, hanya untuk perangkat dengan kursor. */
 @media (hover: hover) {
   /* Navigasi: garis bawah. */
@@ -1940,9 +2275,9 @@ body.modal-open {
     transform: scale(1.3);
   }
 
-  /* Pengalaman: cincin di sekitar inisial. */
+  /* Pengalaman: cincin di sekitar logo. */
   .timeline article:hover .timeline-mark {
-    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 0 5px var(--lilac);
   }
 
   /* Kontak: tautan bergaris bawah. */
@@ -1954,6 +2289,14 @@ body.modal-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .plush-bubble {
+    animation: none !important;
+  }
+
+  .plush-reaction i {
+    display: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

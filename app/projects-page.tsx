@@ -1,27 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getDictionary } from "../../dictionaries";
-import { hasLocale, localePath } from "../../i18n";
-import LanguageSwitch from "../../language-switch";
-import { getAllProjects } from "../../project-data";
-import CopyEmail from "../../copy-email";
-import ProjectGallery from "../../project-gallery";
-import { pageMetadata } from "../../seo";
-import { mailto } from "../../site";
+import { getDictionary } from "./dictionaries";
+import { localePath, type Locale } from "./i18n";
+import LanguageSwitch from "./language-switch";
+import { getAllProjects } from "./project-data";
+import CopyEmail from "./copy-email";
+import Plush from "./plush";
+import ProjectGallery from "./project-gallery";
+import { mailto } from "./site";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[lang]/projects">): Promise<Metadata> {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
-
-  return pageMetadata(lang, "/projects");
-}
-
-export default async function ProjectsPage({ params }: PageProps<"/[lang]/projects">) {
-  const { lang } = await params;
-  if (!hasLocale(lang)) notFound();
+export default function ProjectsPage({ lang }: { lang: Locale }) {
   const t = getDictionary(lang);
 
   return (
@@ -63,6 +50,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
             <ProjectGallery projects={getAllProjects(lang)} text={t.gallery} />
 
             <aside className="contact-card projects-contact">
+              <Plush name="calico" text={t.plush} />
               <div>
                 <p className="contact-card-label">{t.contact.cardLabel}</p>
                 <h2>{t.contact.cardTitle}</h2>

@@ -5,7 +5,12 @@ import { join } from "node:path";
 
 export const mediaRoutes = {
   profile: "/images/profile/vannesa-profile.jpg",
-  cutout: "/images/profile/vannesa-cutout.webp",
+  cutout: "/images/profile/vannesa-portrait.webp",
+  organizations: {
+    hmsi: "/images/organizations/hmsi-unand.webp",
+    bem: "/images/organizations/bem-km-fti-unand.webp",
+    sre: "/images/organizations/sre.webp",
+  },
   projects: {
     webgis: "/images/projects/webgis.webp",
     nlp: "/images/projects/nlp-klasifikasi-isp.webp",

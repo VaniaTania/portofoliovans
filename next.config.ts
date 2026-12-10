@@ -7,14 +7,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/id", destination: "/", permanent: false },
-      { source: "/id/projects", destination: "/projects", permanent: false },
-    ];
-  },
-  async rewrites() {
-    return [
-      { source: "/", destination: "/id" },
-      { source: "/projects", destination: "/id/projects" },
+      { source: "/en", destination: "/", permanent: false },
+      { source: "/en/projects", destination: "/projects", permanent: false },
     ];
   },
 };

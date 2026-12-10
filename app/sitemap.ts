@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { locales } from "./i18n";
-import { absoluteUrl, languageUrls, paths } from "./seo";
+import { locales, paths } from "./i18n";
+import { absoluteUrl, languageUrls } from "./seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) =>

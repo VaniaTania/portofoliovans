@@ -1,16 +1,30 @@
-export const locales = ["id", "en"] as const;
+export const locales = ["en", "id"] as const;
+export const paths = ["", "/projects"] as const;
 
 export type Locale = (typeof locales)[number];
+export type Path = (typeof paths)[number];
+
+export const defaultLocale: Locale = "en";
 
 export type Localized = Record<Locale, string>;
 
-export function hasLocale(value: string): value is Locale {
-  return (locales as readonly string[]).includes(value);
+// Bahasa bawaan (Inggris) tinggal di "/", bahasa Indonesia di "/id".
+export function localePath(locale: Locale, path: Path = ""): string {
+  return locale === defaultLocale ? path || "/" : `/${locale}${path}`;
 }
 
-// Bahasa Indonesia tinggal di "/", bahasa Inggris di "/en" (lihat next.config.ts).
-export function localePath(locale: Locale, path: "" | "/projects" = ""): string {
-  return locale === "id" ? path || "/" : `/en${path}`;
+// Semua halaman situs. Rute app/[[...path]] hanya melayani daftar ini.
+export const routes = locales.flatMap((locale) =>
+  paths.map((path) => ({
+    locale,
+    path,
+    segments: localePath(locale, path).split("/").filter(Boolean),
+  })),
+);
+
+export function resolveRoute(segments: string[] = []) {
+  const target = segments.join("/");
+  return routes.find((route) => route.segments.join("/") === target);
 }
 
 export function fill(template: string, values: Record<string, string | number>): string {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { localePath, locales, type Locale } from "./i18n";
+import { localePath, locales, type Locale, type Path } from "./i18n";
 
 const names: Record<Locale, string> = { id: "Bahasa Indonesia", en: "English" };
 
@@ -10,7 +10,7 @@ export default function LanguageSwitch({
 }: {
   locale: Locale;
   label: string;
-  path?: "/projects";
+  path?: Path;
 }) {
   return (
     <div className="language-switch" role="group" aria-label={label}>
