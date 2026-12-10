@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type IconName =
   | "linkedin"
   | "github"
@@ -6,6 +8,7 @@ export type IconName =
   | "code"
   | "database"
   | "palette"
+  | "video"
   | "education"
   | "heart"
   | "bulb"
@@ -60,8 +63,8 @@ export default function Icon({ name, className }: IconProps) {
     heart: <path d="M20.8 5.8a5.5 5.5 0 0 0-7.8 0L12 6.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z" {...strokeProps} />,
     bulb: <><path d="M9 18h6M10 22h4M8.4 14.5A7 7 0 1 1 15.6 14.5C14.6 15.2 14 16 14 18h-4c0-2-.6-2.8-1.6-3.5Z" {...strokeProps} /></>,
     leaf: <><path d="M20 4C12 4 6 8 6 14c0 3 2 5 5 5 6 0 9-7 9-15Z" {...strokeProps} /><path d="M4 21c3-5 7-8 12-11" {...strokeProps} /></>,
+    video: <><rect x="3" y="5" width="18" height="14" rx="3" {...strokeProps} /><path d="m10 9 5 3-5 3V9Z" {...strokeProps} /></>,
   };
 
   return <svg {...sharedProps}>{paths[name]}</svg>;
 }
-import type { ReactNode } from "react";

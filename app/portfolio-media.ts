@@ -4,12 +4,13 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 export const mediaRoutes = {
-  profile: "/images/profile/vannesa-profile.webp",
+  profile: "/images/profile/vannesa-profile.jpg",
+  cutout: "/images/profile/vannesa-cutout.webp",
   projects: {
-    webgis: "/images/projects/webgis.png",
+    webgis: "/images/projects/webgis.webp",
     nlp: "/images/projects/nlp-klasifikasi-isp.webp",
     shoppingList: "/images/projects/shopping-list-app.webp",
-    afterMovie: "/images/projects/aftermovie.png",
+    afterMovie: "/images/projects/aftermovie.webp",
     hmsiDesign: "/images/projects/hmsi-visual-design.webp",
     branding: "/images/projects/bakti-fti-2025.webp",
     labCorner: "/images/projects/labcorner-si-unand.webp",
