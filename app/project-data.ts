@@ -4,7 +4,8 @@ import { mediaRoutes, resolvePublicMedia } from "./portfolio-media";
 import type { Locale, Localized } from "./i18n";
 import type { Project } from "./project-types";
 
-type ProjectDefinition = Omit<Project, "image" | "description" | "detail"> & {
+type ProjectDefinition = Omit<Project, "title" | "image" | "description" | "detail"> & {
+  title: string | Localized;
   description: Localized;
   detail: Localized;
   imageRoute: string;
@@ -28,7 +29,10 @@ const projectDefinitions: readonly ProjectDefinition[] = [
     },
   },
   {
-    title: "AI NLP · Klasifikasi Kendala ISP",
+    title: {
+      id: "AI NLP · Klasifikasi Kendala ISP",
+      en: "AI NLP · ISP Issue Classification",
+    },
     type: "AI / Data",
     category: "data",
     description: {
@@ -167,7 +171,8 @@ const projectDefinitions: readonly ProjectDefinition[] = [
 
 function resolveProject(definition: ProjectDefinition, locale: Locale): Project {
   return {
-    title: definition.title,
+    title:
+      typeof definition.title === "string" ? definition.title : definition.title[locale],
     type: definition.type,
     category: definition.category,
     description: definition.description[locale],

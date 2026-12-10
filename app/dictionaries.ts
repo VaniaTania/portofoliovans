@@ -3,12 +3,13 @@ import type { Locale } from "./i18n";
 const id = {
   ogLocale: "id_ID",
   meta: {
-    title: "Vannesa Tania | Portfolio",
+    title: "Vannesa Tania | Portfolio Web, Data & Desain",
     description:
-      "Portfolio Vannesa Tania, mahasiswa Sistem Informasi Universitas Andalas.",
-    projectsTitle: "Proyek | Vannesa Tania",
+      "Vannesa Tania, mahasiswa Sistem Informasi Universitas Andalas di Padang. Lihat proyek web, data dan AI, desain UI/UX, serta video yang pernah dikerjakan.",
+    projectsTitle: "Proyek Web, Data & Desain | Vannesa Tania",
     projectsDescription:
-      "Kumpulan proyek development, data, desain, dan media kreatif Vannesa Tania.",
+      "Proyek Vannesa Tania: WebGIS Laravel, klasifikasi teks dengan NLP, aplikasi Android, dashboard data, serta desain dan video untuk organisasi kampus.",
+    jobTitle: "Mahasiswa Sistem Informasi",
   },
   nav: {
     label: "Navigasi utama",
@@ -131,12 +132,13 @@ export type Dictionary = typeof id;
 const en: Dictionary = {
   ogLocale: "en_US",
   meta: {
-    title: "Vannesa Tania | Portfolio",
+    title: "Vannesa Tania | Web, Data & Design Portfolio",
     description:
-      "Portfolio of Vannesa Tania, an Information Systems student at Universitas Andalas.",
-    projectsTitle: "Projects | Vannesa Tania",
+      "Vannesa Tania is an Information Systems student at Universitas Andalas in Padang, Indonesia. See projects in web, data and AI, UI/UX design, and video.",
+    projectsTitle: "Web, Data & Design Projects | Vannesa Tania",
     projectsDescription:
-      "Development, data, design, and creative media projects by Vannesa Tania.",
+      "Projects by Vannesa Tania: a Laravel WebGIS, NLP text classification, an Android app, data dashboards, and design and video for student organizations.",
+    jobTitle: "Information Systems Student",
   },
   nav: {
     label: "Main navigation",

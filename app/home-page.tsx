@@ -8,6 +8,7 @@ import LanguageSwitch from "./language-switch";
 import MobileMenu from "./mobile-menu";
 import Plush from "./plush";
 import { mediaRoutes } from "./portfolio-media";
+import { getExperiences, skills } from "./profile";
 import { getAllProjects } from "./project-data";
 import ProjectGallery from "./project-gallery";
 import { mailto, site } from "./site";
@@ -36,7 +37,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
       tone: "purple",
       icon: "code",
       description: t.skills.development,
-      skills: ["Python", "JavaScript", "PHP", "Kotlin"],
+      skills: skills.development,
     },
     {
       number: "02",
@@ -44,7 +45,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
       tone: "aqua",
       icon: "database",
       description: t.skills.data,
-      skills: ["Laravel", "React", "MySQL", "NLP"],
+      skills: skills.data,
     },
     {
       number: "03",
@@ -52,20 +53,11 @@ export default function HomePage({ lang }: { lang: Locale }) {
       tone: "pink",
       icon: "palette",
       description: t.skills.design,
-      skills: ["Figma", "Canva", "Video Editing", "Content Strategy"],
+      skills: skills.design,
     },
   ] as const;
 
-  const experiences = [
-    { period: "2024", organization: "HMSI UNAND", role: t.experience.hmsi, logo: mediaRoutes.organizations.hmsi },
-    { period: "2024", organization: "BEM KM FTI UNAND", role: t.experience.bem, logo: mediaRoutes.organizations.bem },
-    {
-      period: "2025",
-      organization: "SRE (Society of Renewable Energy) Sijunjung",
-      role: t.experience.sre,
-      logo: mediaRoutes.organizations.sre,
-    },
-  ] as const;
+  const experiences = getExperiences(t);
 
   return (
     <>

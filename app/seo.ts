@@ -37,7 +37,15 @@ export function pageMetadata(locale: Locale, path: Path): Metadata {
       canonical: url,
       languages: { ...languageUrls(path), "x-default": absoluteUrl(defaultLocale, path) },
     },
-    openGraph: { title, description, url, type: "website", locale: ogLocale, images },
+    openGraph: {
+      title,
+      description,
+      url,
+      type: "website",
+      siteName: "Vannesa Tania",
+      locale: ogLocale,
+      images,
+    },
     twitter: { card: "summary_large_image", title, description, images },
   };
 }
