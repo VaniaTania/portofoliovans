@@ -1,53 +1,19 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
+import type { Dictionary } from "./dictionaries";
+import { fill } from "./i18n";
+import ProjectCover from "./project-cover";
 import type { Project } from "./project-types";
+import { mailto } from "./site";
 
 type ProjectCardProps = {
   project: Project;
   index: number;
+  text: Dictionary["gallery"];
 };
 
-function ProjectVisual({
-  color,
-  label,
-  image,
-  title,
-}: {
-  color: string;
-  label: string;
-  image: string | null;
-  title: string;
-}) {
-  const [imageFailed, setImageFailed] = useState(false);
-
-  if (image && !imageFailed) {
-    return (
-      <div className="project-visual project-photo">
-        <Image
-          src={image}
-          alt={`Preview proyek ${title}`}
-          fill
-          sizes="(max-width: 620px) calc(100vw - 2.5rem), (max-width: 860px) 50vw, 400px"
-          onError={() => setImageFailed(true)}
-        />
-        <span className="project-cover-label">{label}</span>
-      </div>
-    );
-  }
-
-  return (
-    <div className={`project-visual visual-${color}`} aria-hidden="true">
-      <span>{label}</span>
-      <i className="visual-window" />
-      <i className="visual-line visual-line-one" />
-      <i className="visual-line visual-line-two" />
-    </div>
-  );
-}
-
-export default function ProjectCard({ project, index }: ProjectCardProps) {
+export default function ProjectCard({ project, index, text }: ProjectCardProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = `project-modal-title-${index}`;
 
@@ -76,18 +42,17 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
   return (
     <>
-      <article className="project-card" data-reveal="scale">
-        <ProjectVisual
-          color={project.color}
-          label={project.visual}
-          image={project.image}
-          title={project.title}
+      <article className="project-card">
+        <ProjectCover
+          project={project}
+          alt={fill(text.preview, { title: project.title })}
+          sizes="(max-width: 620px) 100vw, (max-width: 860px) 50vw, 400px"
         />
         <div className="project-info">
           <p className="project-type">{project.type}</p>
           <h3>{project.title}</h3>
           <p className="project-description">{project.description}</p>
-          <ul className="tag-list" aria-label="Teknologi dan keahlian">
+          <ul className="tag-list" aria-label={text.tags}>
             {project.tags.map((tag) => (
               <li key={tag}>{tag}</li>
             ))}
@@ -98,7 +63,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             onClick={openModal}
             aria-haspopup="dialog"
           >
-            <span>Detail proyek</span>
+            <span>{text.detail}</span>
             <i aria-hidden="true">↗</i>
           </button>
         </div>
@@ -113,12 +78,12 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       >
         <div className="project-modal-panel">
           <div className="project-modal-topbar">
-            <p>PROJECT DETAILS</p>
+            <p>{text.modalLabel}</p>
             <button
               className="modal-close"
               type="button"
               onClick={closeModal}
-              aria-label={`Tutup detail ${project.title}`}
+              aria-label={fill(text.close, { title: project.title })}
             >
               ×
             </button>
@@ -126,12 +91,11 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
           <div className="project-modal-layout">
             <div className="project-modal-visual">
-              <ProjectVisual
-                color={project.color}
-                label={project.visual}
-                image={project.image}
-                title={project.title}
-              />
+              <ProjectCover
+          project={project}
+          alt={fill(text.preview, { title: project.title })}
+          sizes="(max-width: 620px) 100vw, (max-width: 860px) 50vw, 400px"
+        />
             </div>
 
             <div className="project-modal-content">
@@ -140,13 +104,13 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               <p className="project-modal-lead">{project.description}</p>
 
               <div className="project-modal-section">
-                <span>Proyek ini</span>
+                <span>{text.about}</span>
                 <p>{project.detail}</p>
               </div>
 
               <div className="project-modal-section">
-                <span>Teknologi &amp; keahlian</span>
-                <ul className="tag-list" aria-label="Teknologi dan keahlian proyek">
+                <span>{text.tags}</span>
+                <ul className="tag-list" aria-label={text.tags}>
                   {project.tags.map((tag) => (
                     <li key={tag}>{tag}</li>
                   ))}
@@ -154,11 +118,16 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               </div>
 
               <div className="project-modal-actions">
+                {project.repo && (
+                  <a className="button" href={project.repo} target="_blank" rel="noreferrer">
+                    {text.code} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
                 <a
-                  className="button"
-                  href={`mailto:vannesatania06@gmail.com?subject=${encodeURIComponent(`Diskusi proyek ${project.title}`)}`}
+                  className={project.repo ? "button button-soft" : "button"}
+                  href={`${mailto}?subject=${encodeURIComponent(fill(text.subject, { title: project.title }))}`}
                 >
-                  Diskusikan proyek <span aria-hidden="true">↗</span>
+                  {text.discuss} <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>

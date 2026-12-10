@@ -1,40 +1,43 @@
 "use client";
 
 import { useState } from "react";
+import type { Dictionary } from "./dictionaries";
+import { fill } from "./i18n";
 import ProjectCard from "./project-card";
-import type { Project } from "./project-types";
+import type { Project, ProjectCategory } from "./project-types";
 
-const filters = ["Semua", "Development", "AI / Data", "Creative", "Design"] as const;
+type ProjectFilter = "all" | ProjectCategory;
 
-type ProjectFilter = (typeof filters)[number];
+const filters: readonly ProjectFilter[] = ["all", "development", "data", "creative", "design"];
 
 export default function ProjectGallery({
   projects,
+  text,
   defaultLimit,
 }: {
   projects: readonly Project[];
+  text: Dictionary["gallery"];
   defaultLimit?: number;
 }) {
-  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("Semua");
+  const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
+
+  const countByFilter = (filter: ProjectFilter) =>
+    filter === "all"
+      ? projects.length
+      : projects.filter((project) => project.category === filter).length;
 
   const filteredProjects = projects
     .map((project, index) => ({ project, index }))
-    .filter(({ project }) =>
-      activeFilter === "Semua" ? true : project.category === activeFilter,
-    );
+    .filter(({ project }) => activeFilter === "all" || project.category === activeFilter);
 
   const visibleProjects =
-    activeFilter === "Semua" && defaultLimit
+    activeFilter === "all" && defaultLimit
       ? filteredProjects.slice(0, defaultLimit)
       : filteredProjects;
 
   return (
     <div className="project-gallery">
-      <div
-        className="project-filter"
-        role="group"
-        aria-label="Filter kategori proyek"
-      >
+      <div className="project-filter" role="group" aria-label={text.filterLabel}>
         {filters.map((filter) => (
           <button
             className={activeFilter === filter ? "active" : ""}
@@ -43,22 +46,22 @@ export default function ProjectGallery({
             aria-pressed={activeFilter === filter}
             onClick={() => setActiveFilter(filter)}
           >
-            {filter}
+            {text.filters[filter]} <span>{countByFilter(filter)}</span>
           </button>
         ))}
       </div>
 
       <p className="sr-only" aria-live="polite">
-        Menampilkan {visibleProjects.length} proyek untuk kategori {activeFilter}.
+        {fill(text.status, {
+          count: visibleProjects.length,
+          category: text.filters[activeFilter],
+        })}
       </p>
 
       <div className="project-grid">
         {visibleProjects.map(({ project, index }) => (
-          <div
-            className="project-grid-item"
-            key={`${activeFilter}-${project.title}`}
-          >
-            <ProjectCard project={project} index={index} />
+          <div className="project-grid-item" key={`${activeFilter}-${project.title}`}>
+            <ProjectCard project={project} index={index} text={text} />
           </div>
         ))}
       </div>
